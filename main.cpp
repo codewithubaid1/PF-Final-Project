@@ -44,8 +44,6 @@ string playerName;
 int level = 1;
 int highestScore = 0;
 string highestScorePlayer;
-int lastScore = 0;
-string lastScorePlayer;
 int score = 0;
 int activeShape[4][4];
 int board[ROWS][COLS];
