@@ -5,6 +5,7 @@
 #include <string>
 #include <iomanip>
 #include <windows.h>
+#include <fstream>
 
 using namespace std;
 
@@ -34,6 +35,8 @@ void markPattern(int, int, int, int, bool[][COLS]);
 void applyGravity(bool marked[][COLS]);
 void DrawStatistics();
 void DrawSeparator(int, int ,int);
+void loadHighestScore();
+void saveHighestScore();
 
 bool isPaused = false;
 bool quitRequested = false;
@@ -93,6 +96,7 @@ int main()
 
   cout << "Enter your name: ";
   getline(cin, playerName);
+  loadHighestScore();
   system("cls");
   srand(time(0));
   hideCursor();
@@ -463,6 +467,12 @@ void checkCompletedPatterns()
     if (complete)
     {
       score += calculateScore(1, COLS);
+      if(score > highestScore)
+      {
+        highestScore = score;
+        highestScorePlayer = playerName;
+        saveHighestScore();
+      }
       isPatternDetected = true;
       for (int c = 0; c < COLS; c++)
       {
@@ -494,6 +504,12 @@ void checkCompletedPatterns()
             if (isPatternFull(r, c, height, width, marked))
             {
               score += calculateScore(height, width);
+              if(score > highestScore)
+              {
+                highestScore = score;
+                highestScorePlayer = playerName;
+                saveHighestScore();
+              }
               isPatternDetected = true;
               markPattern(r, c, height, width, marked);
             }
@@ -710,5 +726,28 @@ void DrawNextShape()
             else
                 cout << "  ";
         }
+    }
+}
+
+void loadHighestScore()
+{
+    ifstream inputFile("highest_score.txt");
+    if (inputFile.is_open())
+    {
+        inputFile >> highestScore;
+        inputFile.ignore(); 
+        inputFile >> highestScorePlayer;
+        inputFile.close();
+    }
+}
+
+void saveHighestScore()
+{
+    ofstream outputFile("highest_score.txt");
+    if (outputFile.is_open())
+    {
+        outputFile << highestScore << endl;
+        outputFile << highestScorePlayer << endl;
+        outputFile.close();
     }
 }
