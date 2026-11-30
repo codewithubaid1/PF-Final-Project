@@ -734,7 +734,7 @@ void loadHighestScore()
     {
         inputFile >> highestScore;
         inputFile.ignore(); 
-        inputFile >> highestScorePlayer;
+        getline(inputFile, highestScorePlayer);
         inputFile.close();
     }
 }
